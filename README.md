@@ -42,13 +42,9 @@ if (separation.status === "failed") {
 }
 
 for (const [stem, files] of Object.entries(separation.stems)) {
-  // silent stems have no files
-  const mp3 = files?.mp3;
-  if (mp3 === undefined) continue;
-
-  const response = await disband.download(mp3);
-  if (response.body) {
-    await writeFile(`${stem}.mp3`, response.body);
+  if (files?.mp3) {
+    const response = await disband.download(files.mp3);
+    await writeFile(`${stem}.mp3`, await response.bytes());
   }
 }
 ```
