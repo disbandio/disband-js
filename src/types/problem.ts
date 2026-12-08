@@ -4,6 +4,7 @@ export type ProblemType =
 	| "unauthenticated"
 	| "out-of-credits"
 	| "account-suspended"
+	| "insufficient-scope"
 	| "account-locked"
 	| "not-found"
 	| "upload-expired"

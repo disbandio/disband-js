@@ -10,20 +10,22 @@ const backoff = (attempt: number) => 2 ** attempt * 1000;
 
 export class Api {
 	readonly #origin: string;
-	readonly #key: string;
+	readonly #token: string | undefined;
 	readonly #retries: number;
 
-	constructor({ origin, key, retries }: { origin: string; key: string; retries: number }) {
+	constructor({ origin, token, retries }: { origin: string; token: string | undefined; retries: number }) {
 		this.#origin = new URL(origin).origin;
-		this.#key = key;
+		this.#token = token;
 		this.#retries = retries;
 	}
 
-	// an API path, with the key
+	// an API path, with the token if there is one, and the API's 401 for a route that needs one
 	async send(target: string, init: Init = {}): Promise<Response> {
 		const url = new URL(target, this.#origin);
 		if (url.origin !== this.#origin) throw new Error(`${url.origin} is not the API's origin`);
-		return this.#attempt(url, { ...init, headers: { ...init.headers, authorization: `Bearer ${this.#key}` } });
+		const headers =
+			this.#token === undefined ? init.headers : { ...init.headers, authorization: `Bearer ${this.#token}` };
+		return this.#attempt(url, { ...init, headers });
 	}
 
 	// a file link from a response, on any host

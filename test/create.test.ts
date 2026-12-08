@@ -4,7 +4,7 @@ import { fakeFetch, json, separation } from "./fetch.ts";
 import { create, reserve } from "../src/create.ts";
 import { Api } from "../src/api.ts";
 
-const api = new Api({ origin: "https://api.disband.test", key: "disband_key", retries: 0 });
+const api = new Api({ origin: "https://api.disband.test", token: "disband_key", retries: 0 });
 const upload_url = "https://storage.disband.test/put?signature=x";
 // the largest request body the API documents
 const bodyLimit = 100_000_000;

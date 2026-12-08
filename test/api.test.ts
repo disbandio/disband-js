@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { fakeFetch, json, problem } from "./fetch.ts";
 import { Api } from "../src/api.ts";
 
-const api = new Api({ origin: "https://api.disband.test", key: "disband_key", retries: 3 });
+const api = new Api({ origin: "https://api.disband.test", token: "disband_key", retries: 3 });
 
 afterEach(() => {
 	vi.unstubAllGlobals();

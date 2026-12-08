@@ -43,6 +43,10 @@ test.skipIf(origin === undefined)("splits a song end to end", { timeout: 180_000
 
 	const ended = await disband.separations.wait(created.id);
 	if (ended.status === "failed") throw new Error(ended.problem.type);
+	// the requested stems are in the charge, so they add nothing more
+	const estimate = await disband.estimate({ stems: ["vocals", "instrumental"], duration: 60 });
+	expect(estimate.charge).toBeGreaterThan(0);
+	expect(estimate.extra.vocals).toBeUndefined();
 	// a tone has no vocals, so the instrumental isn't silent
 	const mp3 = ended.stems.instrumental?.mp3;
 	if (mp3 === undefined) throw new Error("The instrumental came without its MP3");

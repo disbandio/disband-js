@@ -17,8 +17,21 @@ export type StemId =
 	| "instrumental.other"
 	| (string & {});
 
-export type Format = "wav" | "mp3";
+export type Format = "wav" | "flac" | "mp3";
 
 export type Stem = { id: StemId; name: string; parent: StemId | "mix" };
 
 export type Catalog = { stems: Stem[] };
+
+export type Estimate = {
+	/** Credits a separation of the stems would be charged. */
+	charge: number;
+	/** Credits each stem not in the request would add to `charge`. */
+	extra: Partial<Record<StemId, number>>;
+};
+
+export type EstimateOptions = {
+	stems: StemId[];
+	/** The song's length in seconds. */
+	duration: number;
+};

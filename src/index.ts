@@ -8,7 +8,7 @@ export type {
 	StemFiles,
 	Uploading,
 } from "./types/separation.ts";
-export type { Catalog, Format, Stem, StemId } from "./types/stem.ts";
+export type { Catalog, Estimate, EstimateOptions, Format, Stem, StemId } from "./types/stem.ts";
 export type { Failure, Problem, ProblemType } from "./types/problem.ts";
 export type { Credits, Usage } from "./types/usage.ts";
 export { Disband, type DisbandOptions } from "./client.ts";

@@ -17,7 +17,7 @@
 npm install disband
 ```
 
-Create a key on [API keys](https://disband.io/app/keys) and set it as `DISBAND_KEY`.
+Create a key on [API keys](https://disband.io/app/keys) and set it as `DISBAND_KEY`, or pass it as `token`. An OAuth-connected app passes each user's token: `new Disband({ token })`.
 
 ## Examples
 

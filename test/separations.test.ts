@@ -5,7 +5,7 @@ import { Disband } from "../src/index.ts";
 
 afterEach(() => vi.unstubAllGlobals());
 
-const disband = new Disband({ origin: "https://api.disband.test", apiKey: "disband_key" });
+const disband = new Disband({ origin: "https://api.disband.test", token: "disband_key" });
 
 test("list follows the cursor page by page as it is iterated, and stops on the page without one", async () => {
 	const requests = fakeFetch(
